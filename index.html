@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <title>InstaGyan Academy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ffe259 0%, #ffa751 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ffe259 0%, #ffa751 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeIn 1s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: #040404;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: rgb(244, 181, 80);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-image img {
+            /* background: linear-gradient(135deg, #e3b450 0%, #fdc94c 100%); */
+            height: auto;
+            width: 300px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* Services */
+        .services {
+            background: #f9f9f9;
+        }
+
+        .service-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid rgb(237, 186, 91);
+            box-shadow: 0 3px 10px rgba(247, 158, 4, 0.08);
+        }
+
+        .service-item h4 {
+            color: #feb74c;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: white;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #eac066;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* .about-image{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 500px;
+            height: auto;
+        } */
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">InstaGyan Academy</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to InstaGyan Academy</h1>
+            <p>Empowering minds through quality education and innovative learning</p>
+            <a href="#contact" class="btn">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container">
+        <h2 class="section-title">Why Choose Us</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Quality Education</h3>
+                <p>Comprehensive curriculum designed by experts to ensure the best learning experience for students.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>Expert Instructors</h3>
+                <p>Learn from industry professionals with years of experience and proven track records.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>Innovative Methods</h3>
+                <p>Modern teaching techniques and interactive learning approaches to keep you engaged.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>InstaGyan Academy is a very beautiful tussion class.tussion time 4:00 to 5:30 class complet.. <br>
+                    learn and right computer basic to advance level.
+                    </p>
+                    <p>Our mission is to empower students with knowledge, skills, and confidence to achieve their dreams. With a team of passionate educators and a commitment to excellence, we create an environment where learning thrives.</p>
+                    <p>Join us on this journey of discovery and growth, where every student's potential is recognized and nurtured.</p>
+                </div>
+                <div class="about-image">
+                    <div>
+                        <img src="IMAGE 2025-12-07 16:45:57.jpg" alt="">
+                        <!-- <video autoplay loop muted src="https://pin.it/5MnrPAK3k"></video> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="service-list">
+                <div class="service-item">
+                    <h4>Online Courses</h4>
+                    <p>Comprehensive online courses covering various subjects and skill levels.</p>
+                </div>
+                <div class="service-item">
+                    <h4>Live Sessions</h4>
+                    <p>Interactive live classes with real-time Q&A and personalized attention.</p>
+                </div>
+                <div class="service-item">
+                    <h4>Study Materials</h4>
+                    <p>Access to extensive library of study materials, notes, and resources.</p>
+                </div>
+                <div class="service-item">
+                    <h4>Career Guidance</h4>
+                    <p>Expert career counseling to help you make informed decisions.</p>
+                </div>
+                <div class="service-item">
+                    <h4>Certification</h4>
+                    <p>Recognized certificates upon course completion to boost your profile.</p>
+                </div>
+                <div class="service-item">
+                    <h4>24/7 Support</h4>
+                    <p>Round-the-clock assistance to help you whenever you need it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-form">
+                <form action="https://api.web3forms.com/submit" method="POST" class="contact-left" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <input type="hidden" name="access_key" value="3572f8a4-0afd-4b3f-be61-a66fefe2d461">
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <input 
+                            type="text" 
+                            name="name" 
+                            placeholder="Your name" 
+                            class="contact-inputs" 
+                            required 
+                            style="width: 100%; padding: 0.8rem; border: 2px solid #ddd; border-radius: 5px; font-size: 1rem;"
+                        >
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <input 
+                            type="email" 
+                            name="email" 
+                            placeholder="Your email" 
+                            class="contact-inputs" 
+                            required 
+                            style="width: 100%; padding: 0.8rem; border: 2px solid #ddd; border-radius: 5px; font-size: 1rem;"
+                        >
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <textarea 
+                            name="message"
+                            placeholder="Your message"
+                            class="contact-inputs"
+                            required
+                            style="width: 100%; padding: 0.8rem; border: 2px solid #ddd; border-radius: 5px; font-size: 1rem; min-height: 120px; resize: vertical;"
+                        ></textarea>
+                    </div>
+                    <button class="btn" type="submit" style="width: 100%; display: flex; align-items: center; justify-content: center;">
+                        Submit 
+                        <img src="./arrow_icon.png" alt="" style="margin-left: 0.5rem; height: 1em;">
+                    </button>
+                </form>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 InstaGyan Academy. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/">Facebook</a>
+                <a href="https://x.com/">Twitter</a>
+                <a href="https://www.linkedin.com/jobs/">LinkedIn</a>
+                <a href="https://www.instagram.com/instagyanacademy/">Instagram</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
